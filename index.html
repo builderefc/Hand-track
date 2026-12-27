@@ -66,7 +66,7 @@ function draw(result){
  });
  ctx.globalAlpha=1;statsEl.textContent=`FPS: ${fps||"—"} · Руки: ${hands.length} · Точки: ${count}`;
 }
-function loop(){if(!running)return;raf=requestAnimationFrame(loop);if(video.readyState<2||video.currentTime===lastVideoTime)return;const now=performance.now();if(now-lastDetectAt<20)return;lastVideoTime=video.currentTime;lastDetectAt=now;
+function loop(){if(!running)return;raf=requestAnimationFrame(loop);if(video.readyState<2||video.currentTime===lastVideoTime)return;const now=performance.now();/* Минимальный интервал попытки анализа: 5 мс. Реальная частота ограничена FPS камеры и скоростью MediaPipe. */if(now-lastDetectAt<5)return;lastVideoTime=video.currentTime;lastDetectAt=now;
  try{const result=landmarker.detectForVideo(video,now);draw(result);frames++;if(now-fpsStart>=1000){fps=Math.round(frames*1000/(now-fpsStart));frames=0;fpsStart=now}}catch(e){console.warn(e);setStatus("Ошибка анализа кадра")}
 }
 $("startBtn").addEventListener("click",startCamera);$("allowBtn").addEventListener("click",startCamera);$("stopBtn").addEventListener("click",stopCamera);
